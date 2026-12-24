@@ -1,0 +1,24 @@
+### Crear Customer válido
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Juan",
+  "lastName": "Perez",
+  "email": "juan@mail.com",
+  "phone": "12345678"
+}
+
+### Crear Customer inválido
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "A",
+  "email": "no-es-email",
+  "phone": "123"
+}
+
+### Obtener Customer por ID
+GET http://localhost:8080/api/customers/1
