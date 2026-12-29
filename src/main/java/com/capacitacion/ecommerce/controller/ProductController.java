@@ -1,5 +1,3 @@
-package com.capacitacion.ecommerce.controller;
-
 import com.capacitacion.ecommerce.dto.ProductRequestDto;
 import com.capacitacion.ecommerce.dto.ProductResponseDto;
 import com.capacitacion.ecommerce.dto.ProductStockUpdateDto;
@@ -43,6 +41,11 @@ public class ProductController {
         return ResponseEntity.ok(productService.searchByName(name));
     }
 
+    @GetMapping("/search-query")
+    public ResponseEntity<List<ProductResponseDto>> searchByNameQuery(@RequestParam String name) {
+        return ResponseEntity.ok(productService.searchByNameQuery(name));
+    }
+
     @GetMapping("/category")
     public ResponseEntity<List<ProductResponseDto>> getByCategory(@RequestParam String category) {
         return ResponseEntity.ok(productService.findByCategory(category));
@@ -53,6 +56,21 @@ public class ProductController {
             @RequestParam BigDecimal min,
             @RequestParam BigDecimal max) {
         return ResponseEntity.ok(productService.findByPriceRange(min, max));
+    }
+
+    @GetMapping("/top-by-category")
+    public ResponseEntity<List<ProductResponseDto>> getTopByCategory(@RequestParam String category) {
+        return ResponseEntity.ok(productService.findTopByCategoryOrderByPriceDesc(category));
+    }
+
+    @GetMapping("/like")
+    public ResponseEntity<List<ProductResponseDto>> searchByPattern(@RequestParam String pattern) {
+        return ResponseEntity.ok(productService.searchByPattern(pattern));
+    }
+
+    @GetMapping("/count")
+    public ResponseEntity<Long> countByCategory(@RequestParam String category) {
+        return ResponseEntity.ok(productService.countByCategory(category));
     }
 
     @PostMapping

@@ -45,6 +45,18 @@ public class ProductService {
                 .toList();
     }
 
+    public List<ProductResponseDto> searchByNameQuery(String name) {
+        return productRepository.searchByName(name).stream()
+                .map(this::toResponseDto)
+                .toList();
+    }
+
+    public List<ProductResponseDto> searchByPattern(String pattern) {
+        return productRepository.findByNameLike(pattern).stream()
+                .map(this::toResponseDto)
+                .toList();
+    }
+
     public List<ProductResponseDto> findByCategory(String category) {
         return productRepository.findByCategory(category).stream()
                 .map(this::toResponseDto)
@@ -58,7 +70,7 @@ public class ProductService {
     }
 
     public List<ProductResponseDto> findTopByCategoryOrderByPriceDesc(String category) {
-        return productRepository.findByCategoryOrderByPriceDescQuery(category).stream()
+        return productRepository.findByCategoryOrderByPriceDesc(category).stream()
                 .map(this::toResponseDto)
                 .toList();
     }

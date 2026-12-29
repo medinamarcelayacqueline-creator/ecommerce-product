@@ -12,17 +12,25 @@ import java.util.List;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
+    // Query methods
     List<Product> findByNameContainingIgnoreCase(String name);
 
     List<Product> findByCategory(String category);
 
     List<Product> findByPriceBetween(BigDecimal min, BigDecimal max);
 
+    List<Product> findByNameLike(String pattern);
+
     Long countByCategory(String category);
 
+    // JPQL
     @Query("SELECT p FROM Product p WHERE p.category = :category ORDER BY p.price DESC")
-    List<Product> findByCategoryOrderByPriceDescQuery(@Param("category") String category);
+    List<Product> findByCategoryOrderByPriceDesc(@Param("category") String category);
 
+    @Query("SELECT p FROM Product p WHERE LOWER(p.name) LIKE LOWER(CONCAT('%', :name, '%'))")
+    List<Product> searchByName(@Param("name") String name);
+
+    // Paginación + filtros combinables (para el listado general)
     @Query("""
             SELECT p FROM Product p
             WHERE (:category IS NULL OR LOWER(p.category) = LOWER(:category))
