@@ -2,26 +2,26 @@ package com.capacitacion.ecommerce.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 public class CustomerRequestDto {
 
     @NotBlank(message = "El nombre es obligatorio")
-    @Size(min = 2, message = "El nombre debe tener al menos 2 caracteres")
+    @Size(min = 2, max = 80, message = "El nombre debe tener entre 2 y 80 caracteres")
     private String firstName;
 
     @NotBlank(message = "El apellido es obligatorio")
-    @Size(min = 2, message = "El apellido debe tener al menos 2 caracteres")
+    @Size(min = 2, max = 80, message = "El apellido debe tener entre 2 y 80 caracteres")
     private String lastName;
 
     @NotBlank(message = "El email es obligatorio")
-    @Email(message = "Debe ingresar un email válido")
+    @Email(message = "El email no tiene un formato válido")
     private String email;
 
     @Pattern(
-            regexp = "^$|^[0-9]{8,}$",
-            message = "El teléfono debe tener al menos 8 dígitos"
+            regexp = "^$|^[0-9+\\-\\s()]{7,20}$",
+            message = "El teléfono debe tener entre 7 y 20 caracteres válidos"
     )
     private String phone;
 

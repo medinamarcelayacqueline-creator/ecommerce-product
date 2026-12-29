@@ -7,6 +7,7 @@ public class ProductResponseDto {
     private Long id;
     private String name;
     private String description;
+    private String category;
     private BigDecimal price;
     private Integer stock;
 
@@ -32,6 +33,14 @@ public class ProductResponseDto {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
     }
 
     public BigDecimal getPrice() {

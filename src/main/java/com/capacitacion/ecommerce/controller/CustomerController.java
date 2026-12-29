@@ -1,7 +1,7 @@
 package com.capacitacion.ecommerce.controller;
 
 import com.capacitacion.ecommerce.dto.CustomerRequestDto;
-import com.capacitacion.ecommerce.model.Customer;
+import com.capacitacion.ecommerce.dto.CustomerResponseDto;
 import com.capacitacion.ecommerce.service.CustomerService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -14,29 +14,25 @@ import java.util.List;
 @RequestMapping("/api/customers")
 public class CustomerController {
 
-    private final CustomerService service;
+    private final CustomerService customerService;
 
-    public CustomerController(CustomerService service) {
-        this.service = service;
+    public CustomerController(CustomerService customerService) {
+        this.customerService = customerService;
     }
 
     @GetMapping
-    public ResponseEntity<List<Customer>> getAll() {
-        return ResponseEntity.ok(service.findAll());
+    public ResponseEntity<List<CustomerResponseDto>> getAll() {
+        return ResponseEntity.ok(customerService.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Customer> getById(@PathVariable Long id) {
-        Customer c = service.findById(id);
-        if (c == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(c);
+    public ResponseEntity<CustomerResponseDto> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(customerService.findById(id));
     }
 
     @PostMapping
-    public ResponseEntity<Customer> create(@Valid @RequestBody CustomerRequestDto dto) {
-        Customer created = service.create(dto);
+    public ResponseEntity<CustomerResponseDto> create(@Valid @RequestBody CustomerRequestDto dto) {
+        CustomerResponseDto created = customerService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 }

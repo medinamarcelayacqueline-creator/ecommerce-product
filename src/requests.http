@@ -38,3 +38,25 @@ GET http://localhost:8080/api/customers
 ###
 GET http://localhost:8080/api/customers/1
 
+### 1. 404 Not Found - Producto inexistente
+GET http://localhost:8080/api/products/99999
+
+### 2. 400 Bad Request - Validacion DTO (nombre vacio y precio negativo)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "description": "Prueba",
+  "price": -10,
+  "stock": 5
+}
+
+### 3. 409 Conflict - Stock insuficiente al agregar al carrito
+POST http://localhost:8080/api/carts/1/items
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 99999
+}
