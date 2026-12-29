@@ -4,8 +4,11 @@ import com.capacitacion.ecommerce.dto.CustomerRequestDto;
 import com.capacitacion.ecommerce.model.Customer;
 import com.capacitacion.ecommerce.service.CustomerService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/customers")
@@ -17,10 +20,9 @@ public class CustomerController {
         this.service = service;
     }
 
-    @PostMapping
-    public ResponseEntity<Customer> create(@Valid @RequestBody CustomerRequestDto dto) {
-        Customer created = service.create(dto);
-        return ResponseEntity.ok(created);
+    @GetMapping
+    public ResponseEntity<List<Customer>> getAll() {
+        return ResponseEntity.ok(service.findAll());
     }
 
     @GetMapping("/{id}")
@@ -30,5 +32,11 @@ public class CustomerController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(c);
+    }
+
+    @PostMapping
+    public ResponseEntity<Customer> create(@Valid @RequestBody CustomerRequestDto dto) {
+        Customer created = service.create(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 }

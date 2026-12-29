@@ -22,3 +22,19 @@ Content-Type: application/json
 
 ### Obtener Customer por ID
 GET http://localhost:8080/api/customers/1
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Ana",
+  "lastName": "Gomez",
+  "email": "ana.gomez@example.com",
+  "phone": "2664000000"
+}
+
+###
+GET http://localhost:8080/api/customers
+
+###
+GET http://localhost:8080/api/customers/1
+
